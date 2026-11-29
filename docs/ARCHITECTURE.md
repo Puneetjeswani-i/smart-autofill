@@ -165,7 +165,7 @@ Shop-ready local app: encryption, PIN, registers, OCR + Hindi, configurable rule
 8. **Installer** (Windows service / tray app) so the server starts with the PC.
 
 ### Phase 3 — integrations that need official approval 🔜
-- **DigiLocker** (APISetu requester) — the OAuth code path exists (`routes/digilockerAuth.js`) but is untested with real credentials; the simulated flow is demo-only.
+- **DigiLocker** (APISetu requester) — the legacy OAuth code in `routes/digilockerAuth.js` does not match the official Meri Pehchaan API spec v2.3 (no PKCE, old host, wrong file path) and must be rewritten. Access needs the shop approved as a DigiLocker Requester (registered firm, website, domain email, DSC, yearly CERT-In audit), and fetched documents may not be stored after the transaction. The simulated flow is demo-only.
 - **Jan Aadhaar / Rajasthan APIs** for verified family data.
 - Status lookups from portals, only where an official API exists.
 
