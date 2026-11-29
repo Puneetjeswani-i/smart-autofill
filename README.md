@@ -56,6 +56,17 @@ Useful backend scripts:
 
 Configuration lives in `backend/.env` (see `backend/.env.example`). By default the server only accepts connections from **this computer** (`HOST=127.0.0.1`).
 
+## Documents from DigiLocker
+
+The app cannot pull documents from DigiLocker directly (that needs official Requester approval). Instead:
+
+1. The customer opens the DigiLocker app (or signs in on this PC themselves) and downloads the document as PDF.
+2. They send it to the shop (WhatsApp / email) or save it on this PC.
+3. Drop the PDF into the customer’s **Documents** tab. DigiLocker PDFs are read directly from their text, so they are more accurate than photos.
+4. Delete the copy from WhatsApp / Downloads afterwards.
+
+Never ask a customer to tell you their OTP — let them type it.
+
 ## Important limits (honest list)
 
 - The app does **not** connect to eMitra, SSO, DigiLocker or Jan Aadhaar APIs — those need official approval. It helps you fill forms; you submit them.
