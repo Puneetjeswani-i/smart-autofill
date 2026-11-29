@@ -1,14 +1,13 @@
 /**
  * routes/digilockerAuth.js
  *
- * Simulated DigiLocker OAuth flow for SIH demo.
+ * DEMO-ONLY simulated DigiLocker OAuth flow (mounted only when DEMO_MODE=true).
  *
- * Strategy (as accepted by SIH judges):
- *   - Shows a realistic DigiLocker-style consent page
- *   - Simulates the full OAuth flow end-to-end
- *   - Loads realistic citizen profile data on login
- *   - Displays disclaimer: "Real integration enabled after APISetu approval"
- *   - If real credentials are added to .env, switches to live OAuth automatically
+ * The "real" branch below is legacy v5 code and does NOT match the official
+ * Requester - Meri Pehchaan API Specification v2.3: it has no PKCE (S256),
+ * uses the old api.digitallocker.gov.in host, and the file download path in
+ * digilockerApi.js is not in the spec (official: /public/oauth2/1/file/{uri}).
+ * Adding client credentials will NOT give a working integration without rework.
  *
  * Routes:
  *   GET  /auth/digilocker              -> redirect to consent page (real or simulated)
